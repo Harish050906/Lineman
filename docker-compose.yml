@@ -1,0 +1,19 @@
+services:
+  linekural:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: linekural-app
+    ports:
+      - "4000:4000"
+    environment:
+      PORT: "4000"
+      JWT_SECRET: "${JWT_SECRET:-linekural-dev-secret-change-in-production}"
+      DB_PATH: "/data/linekural.db"
+      CLIENT_ORIGIN: "http://localhost:4000"
+    volumes:
+      - linekural_data:/data
+    restart: unless-stopped
+
+volumes:
+  linekural_data:

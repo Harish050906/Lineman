@@ -70,9 +70,24 @@ npm test
 # Build shared, server, and client
 npm run build
 
-# Start production server
+# Start production server (serves API + built client SPA)
 npm start
 ```
+
+### Running with Docker
+
+A multi-stage `Dockerfile` and `docker-compose.yml` package the Express API, SQLite database volume, and built React SPA into a single container on port `4000`:
+
+```bash
+# Using Docker Compose (recommended — persists SQLite data in a named volume)
+docker compose up --build -d
+
+# Or build and run directly with Docker
+docker build -t linekural:latest .
+docker run -d --name linekural-app -p 4000:4000 -v linekural_data:/data linekural:latest
+```
+
+Then open `http://localhost:4000` (API docs at `http://localhost:4000/api/docs`).
 
 ## Deploying Server (Render / Railway)
 
