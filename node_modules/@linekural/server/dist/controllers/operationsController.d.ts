@@ -1,0 +1,14 @@
+import type { Request, Response } from 'express';
+export declare function createSafetyEventController(req: Request, res: Response): void;
+export declare function listSafetyEventsController(_req: Request, res: Response): void;
+export declare function createCheckInController(req: Request, res: Response): void;
+export declare function createMissedCheckInController(req: Request, res: Response): void;
+export declare function createSosController(req: Request, res: Response): void;
+export declare function getCrewStatusController(_req: Request, res: Response): void;
+export declare function listAssetsController(_req: Request, res: Response): void;
+export declare function resolveAssetController(req: Request, res: Response): void;
+export declare function listGlossaryController(req: Request, res: Response): void;
+export declare function createGlossaryController(req: Request, res: Response): void;
+export declare function updateGlossaryController(req: Request, res: Response): void;
+export declare function verifyAuditController(_req: Request, res: Response): void;
+export declare function sseEventsController(req: Request, res: Response): void;
